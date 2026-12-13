@@ -1,0 +1,22 @@
+{
+  "name": "circuit-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "基于大模型的智能电路学习答疑系统 —— 《人工智能导论》课程设计配套源码",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "llm",
+    "prompt-engineering",
+    "51-mcu",
+    "q&a"
+  ],
+  "license": "MIT"
+}

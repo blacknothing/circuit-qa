@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智能电路学习答疑系统</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CQ</div>
+        <div>
+          <h1>智能电路答疑</h1>
+          <p>51 单片机 · 数码管 · 位选调试</p>
+        </div>
+      </div>
+
+      <section class="block">
+        <h2>示例问题</h2>
+        <div id="samples" class="samples">
+          <p class="muted">加载中…</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>提问建议</h2>
+        <ul class="tips">
+          <li>说明板子型号与接线方式（138 译码还是端口直驱）</li>
+          <li>描述现象：哪几位亮、显示什么字形、是否稳定</li>
+          <li>贴出段码表首值与扫描循环，比贴整份工程有用</li>
+        </ul>
+      </section>
+
+      <footer class="side-foot">
+        课程设计演示系统，回答仅供参考，请以开发板原理图为准。
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="status">
+          <span id="modeDot" class="dot"></span>
+          <span id="modeText">连接中…</span>
+        </div>
+        <div class="actions">
+          <button id="clearBtn" class="ghost" type="button">新建会话</button>
+        </div>
+      </header>
+
+      <div id="log" class="log" aria-live="polite">
+        <article class="msg assistant">
+          <div class="avatar">AI</div>
+          <div class="bubble">
+            <p>你好，我是电路与单片机答疑助教。把现象、接线方式和相关代码贴给我，我会按
+              <strong>现象复述 → 根因清单 → 修正方案 → 验证方法 → 待核实</strong> 的顺序回答。</p>
+            <p class="hint">左侧的示例问题可以直接点开试用。</p>
+          </div>
+        </article>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea
+          id="input"
+          rows="1"
+          maxlength="4000"
+          placeholder="描述你遇到的现象，例如：六位数码管只有最后两位亮，显示全是 8，位选接 74HC138…"
+        ></textarea>
+        <button id="sendBtn" class="primary" type="submit">发送</button>
+        <button id="stopBtn" class="ghost hidden" type="button">停止</button>
+      </form>
+      <p class="legal">Enter 发送 · Shift+Enter 换行 · 内容由大模型生成，可能出错，请自行核验</p>
+    </main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
